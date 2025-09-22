@@ -26,7 +26,7 @@ public class UserService {
                 .role(dto.role())
                 .build();
 
-        userRepository.save(user);
+        return userRepository.save(user);
     }
     public Optional<User> getUserById(Long id) {
         return userRepository.findById(id);
