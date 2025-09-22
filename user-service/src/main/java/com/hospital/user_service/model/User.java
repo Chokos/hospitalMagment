@@ -1,8 +1,16 @@
 package com.hospital.user_service.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.*;
 
+
+@Entity
+@Table(name="users")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class User {
     @Id
     private Long  id;
@@ -16,7 +24,8 @@ public class User {
     private String phone;
     private String address;
 
-    private String role; // patient ,doctor,nurse,admin,  i want to make it enum
+    @Enumerated(EnumType.STRING)  // stores "PATIENT", "DOCTOR", etc.
+    private Role role;
 
     private boolean active = true;
 
